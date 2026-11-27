@@ -1,0 +1,18 @@
+{
+  "posting": "examples/postings/ai-engineer.md",
+  "profile": "examples/profile",
+  "expected": {
+    "Python": ["met"],
+    "RAG": ["met"],
+    "agents": ["met", "partial"],
+    "tool calling": ["met"],
+    "evaluation": ["met"],
+    "Docker": ["met"],
+    "CI/CD": ["met"],
+    "Kubernetes": ["missing"],
+    "LangGraph": ["met", "partial"],
+    "OpenTelemetry": ["missing"],
+    "MCP": ["met", "partial"],
+    "Terraform": ["missing"]
+  }
+}
