@@ -1,0 +1,21 @@
+{"id": "core-hours", "question": "What are the core working hours?", "source": "remote-work.md", "heading": "Working hours", "facts": ["10:00", "14:00"]}
+{"id": "abroad-days", "question": "How many days per year can I work from a different country?", "source": "remote-work.md", "heading": "Working from another country", "facts": ["45 days"]}
+{"id": "home-office", "question": "How much money do new hires get to set up their home office?", "source": "remote-work.md", "heading": "Home office budget", "facts": ["600 euros"]}
+{"id": "coworking", "question": "Is a coworking membership reimbursed, and up to what amount?", "source": "remote-work.md", "heading": "Coworking spaces", "facts": ["180 euros"]}
+{"id": "expense-deadline", "question": "When is the deadline to submit my expenses?", "source": "expenses.md", "heading": "Submitting expenses", "facts": ["5th"]}
+{"id": "cfo-approval", "question": "Who has to approve a purchase of 3,000 euros?", "source": "expenses.md", "heading": "Approval limits", "facts": ["Chief Financial Officer"]}
+{"id": "hotel-limit", "question": "What is the maximum hotel price per night in Paris?", "source": "expenses.md", "heading": "Travel", "facts": ["190 euros"]}
+{"id": "meals", "question": "What is the daily meal allowance on a business trip?", "source": "expenses.md", "heading": "Meals", "facts": ["45 euros"]}
+{"id": "rotation-start", "question": "On which day does the on-call rotation start?", "source": "on-call.md", "heading": "Rotation", "facts": ["Tuesday"]}
+{"id": "sev1-ack", "question": "How fast must a severity 1 incident be acknowledged?", "source": "on-call.md", "heading": "Response times", "facts": ["10 minutes"]}
+{"id": "oncall-pay", "question": "How much is the primary on-call engineer paid per week?", "source": "on-call.md", "heading": "Compensation", "facts": ["250 euros"]}
+{"id": "postmortem", "question": "What is the deadline for writing a postmortem after an incident?", "source": "on-call.md", "heading": "Postmortems", "facts": ["five working days"]}
+{"id": "screen-lock", "question": "After how long does a laptop screen have to lock?", "source": "security.md", "heading": "Devices", "facts": ["five minutes"]}
+{"id": "second-factor", "question": "Can I use SMS codes as the second factor for login?", "source": "security.md", "heading": "Passwords and access", "facts": ["not accepted"]}
+{"id": "lost-laptop", "question": "I lost my laptop. What should I do and how quickly?", "source": "security.md", "heading": "Reporting an incident", "facts": ["one hour"]}
+{"id": "debug-data", "question": "Which data should I use to debug a production problem?", "source": "security.md", "heading": "Customer data", "facts": ["anonymised snapshot"]}
+{"id": "buddy", "question": "Who is my onboarding buddy and for how long?", "source": "onboarding.md", "heading": "First day", "facts": ["60 days"]}
+{"id": "probation", "question": "How long is the probation period?", "source": "onboarding.md", "heading": "Probation", "facts": ["three months"]}
+{"id": "learning-budget", "question": "How much is the yearly budget for courses and conferences?", "source": "onboarding.md", "heading": "Learning budget", "facts": ["1,200 euros"]}
+{"id": "unanswerable-parental", "question": "How many weeks of parental leave does the company offer?", "source": null, "heading": null, "facts": []}
+{"id": "unanswerable-stock", "question": "When do employee stock options vest?", "source": null, "heading": null, "facts": []}
