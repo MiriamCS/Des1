@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  rag-api:
+    name: ragkb (Python, Postgres + pgvector)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/rag-knowledge-base
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: rag
+          POSTGRES_PASSWORD: rag
+          POSTGRES_DB: rag
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U rag -d rag"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      RAGKB_DATABASE_URL: postgresql://rag:rag@localhost:5432/rag
+      RAGKB_TEST_DATABASE_URL: postgresql://rag:rag@localhost:5432/rag
+      RAGKB_GENERATOR: extractive
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest
+      - name: Retrieval evaluation (fails under 90% hit rate)
+        run: python evals/run_eval.py
+
+  rag-web:
+    name: ragkb web (React + TypeScript)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/rag-knowledge-base/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projects/rag-knowledge-base/web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  job-fit-agent:
+    name: jobfit (LangGraph)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/job-fit-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest
+
+  notes-mcp-server:
+    name: notes-mcp-server (TypeScript)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/notes-mcp-server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projects/notes-mcp-server/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
