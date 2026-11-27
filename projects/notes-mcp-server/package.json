@@ -1,0 +1,24 @@
+{
+  "name": "notes-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server that gives an AI assistant safe, searchable access to a folder of Markdown notes.",
+  "type": "module",
+  "bin": { "notes-mcp-server": "dist/index.js" },
+  "files": ["dist"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
